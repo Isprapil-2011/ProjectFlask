@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>5</title>
+  <link rel="stylesheet" href="{{url_for('static', filename = 'style.css')}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+ </head> 
+ <body> 
+    <header class = "site-header">
+      сайт на русском
+    </header>
+   
+    <div class="card">
+      <h1>Страница 5</h1>
+      <p>5. Логические выражения
+            Для какого из приведённых имён истинно высказывание:
+            Первая буква гласная И Последняя буква согласная?</p>
+      <img class = "card-img" src="{{ url_for('static', filename='1657614877_1.jpg') }}">
+      <form action="/" method="GET">
+        <label><input type="radio" name="q5" value="1">А) Анна</label>
+        <label><input type="radio" name="q5" value="2">Б) Иван</label>
+        <label><input type="radio" name="q5" value="3">В) Пётр</label>
+        <label><input type="radio" name="q5" value="4">Г) Мария</label>
+   <div>
+      <button class="btn" type="submit">Ответить</button>
+   </div>
+      </form>
+      <p><a class="btn" href = "/">Вернутся на страницу 1</a></p>
+   </div> 
+    <footer class = "site-footer">
+      Спасибо что посетили наш сайт
+    </footer>
+ </body> 
+</html>

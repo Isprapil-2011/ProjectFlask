@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>3</title>
+  <link rel="stylesheet" href="{{url_for('static', filename = 'style.css')}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+ </head> 
+ <body> 
+    <header class = "site-header">
+      сайт на русском
+    </header>
+   
+    <div class="card">
+      <h1>Страница 3</h1>
+      <p>3. Информационные процессы
+            Как называется процесс перевода информации из одной формы представления в другую (например, с помощью азбуки Морзе)?</p>
+      <img class = "card-img" src="{{ url_for('static', filename='529317.png') }}">
+      <form action="/page4" method="GET">
+        <label><input type="radio" name="q3" value="1">А) Хранение</label>
+        <label><input type="radio" name="q3" value="2">Б) Кодирование</label>
+        <label><input type="radio" name="q3" value="3">В) Поиск</label>
+        <label><input type="radio" name="q3" value="4">Г) Удаление</label>
+   <div>
+      <button class="btn" type="submit">Ответить</button>
+   </div>
+      </form>
+      <p><a class="btn" href = "/page4">страница 4</a></p>
+   </div> 
+    <footer class = "site-footer">
+      Спасибо что посетили наш сайт
+    </footer>
+ </body> 
+</html>
