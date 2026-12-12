@@ -18,10 +18,10 @@
             Как называется процесс перевода информации из одной формы представления в другую (например, с помощью азбуки Морзе)?</p>
       <img class = "card-img" src="{{ url_for('static', filename='529317.png') }}">
       <form action="/page4" method="GET">
-        <label><input type="radio" name="q3" value="1">А) Хранение</label>
-        <label><input type="radio" name="q3" value="2">Б) Кодирование</label>
-        <label><input type="radio" name="q3" value="3">В) Поиск</label>
-        <label><input type="radio" name="q3" value="4">Г) Удаление</label>
+        <label><input type="radio" name="q3" value="1" required>1) Хранение</label>
+        <label><input type="radio" name="q3" value="2">2) Кодирование</label>
+        <label><input type="radio" name="q3" value="3">3) Поиск</label>
+        <label><input type="radio" name="q3" value="4">4) Удаление</label>
         <div>
           <button class="btn" type="submit">Ответить</button>
         </div>

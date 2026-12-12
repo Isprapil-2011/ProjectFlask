@@ -18,10 +18,10 @@
             Какое расширение обычно имеют текстовые документы?</p>
       <img class = "card-img" src="{{ url_for('static', filename='rashirenia.jpg') }}">
       <form action="/page5" method="GET">
-        <label><input type="radio" name="q4" value="1">А) .mp3</label>
-        <label><input type="radio" name="q4" value="2">Б) .jpg</label>
-        <label><input type="radio" name="q4" value="3">В) .docx</label>
-        <label><input type="radio" name="q4" value="4">Г) .exe</label>
+        <label><input type="radio" name="q4" value="1" required>1) .mp3</label>
+        <label><input type="radio" name="q4" value="2">2) .jpg</label>
+        <label><input type="radio" name="q4" value="3">3) .docx</label>
+        <label><input type="radio" name="q4" value="4">4) .exe</label>
         <div>
           <button class="btn" type="submit">Ответить</button>
         </div>

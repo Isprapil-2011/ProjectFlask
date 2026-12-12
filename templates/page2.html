@@ -18,10 +18,10 @@
             Какое из перечисленных устройств предназначено для вывода информации на бумагу?</p>
       <img class = "card-img" src="{{ url_for('static', filename='images.png') }}">
       <form action="/page3" method="GET">
-        <label><input type="radio" name="q2" value="1">А) Сканер</label>
-        <label><input type="radio" name="q2" value="2">Б) Принтер</label>
-        <label><input type="radio" name="q2" value="3">В) Микрофон</label>
-        <label><input type="radio" name="q2" value="4">Г) Веб-камера</label>
+        <label><input type="radio" name="q2" value="1" required>1) Сканер</label>
+        <label><input type="radio" name="q2" value="2">2) Принтер</label>
+        <label><input type="radio" name="q2" value="3">3) Микрофон</label>
+        <label><input type="radio" name="q2" value="4">4) Веб-камера</label>
         <div>
           <button class="btn" type="submit">Ответить</button>
         </div>

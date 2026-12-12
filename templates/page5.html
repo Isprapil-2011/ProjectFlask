@@ -18,11 +18,11 @@
             Для какого из приведённых имён истинно высказывание:
             Первая буква гласная И Последняя буква согласная?</p>
       <img class = "card-img" src="{{ url_for('static', filename='1657614877_1.jpg') }}">
-      <form action="/" method="GET">
-        <label><input type="radio" name="q5" value="1">А) Анна</label>
-        <label><input type="radio" name="q5" value="2">Б) Иван</label>
-        <label><input type="radio" name="q5" value="3">В) Пётр</label>
-        <label><input type="radio" name="q5" value="4">Г) Мария</label>
+      <form action="/result" method="GET">
+        <label><input type="radio" name="q5" value="1" required>1) Анна</label>
+        <label><input type="radio" name="q5" value="2">2) Иван</label>
+        <label><input type="radio" name="q5" value="3">3) Пётр</label>
+        <label><input type="radio" name="q5" value="4">4) Мария</label>
         <div>
           <button class="btn" type="submit">Ответить</button>
         </div>

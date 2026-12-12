@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -6,23 +6,37 @@ def page1():
     return render_template("page1.html")
 
 def page2():
+    user_answer = request.args.get("q1")
+    print(f"Ответ на первый вопрос: {user_answer}")
     return render_template("page2.html")
 
 def page3():
+    user_answer = request.args.get("q2")
+    print(f"Ответ на второй вопрос: {user_answer}")
     return render_template("page3.html")
 
 def page4():
+    user_answer = request.args.get("q3")
+    print(f"Ответ на третий вопрос: {user_answer}")
     return render_template("page4.html")
 
 def page5():
+    user_answer = request.args.get("q4")
+    print(f"Ответ на четвёртый вопрос: {user_answer}")
     return render_template("page5.html")
 
-app.add_url_rule('/', 'index', page1)  
-app.add_url_rule('/page2', 'page2', page2)  
-app.add_url_rule('/page3', 'page3', page3)  
-app.add_url_rule('/page4', 'page4', page4)  
-app.add_url_rule('/page5', 'page5', page5)  
+def result():
+    user_answer = request.args.get("q5")
+    print(f"Ответ на пятый вопрос: {user_answer}")
+    return render_template("result.html")
+
+app.add_url_rule('/', 'index', page1)
+app.add_url_rule('/page2', 'page2', page2)
+app.add_url_rule('/page3', 'page3', page3)
+app.add_url_rule('/page4', 'page4', page4)
+app.add_url_rule('/page5', 'page5', page5)
+app.add_url_rule('/result', 'result', result)
 
 if __name__ == "__main__":
     # Запускаем веб-сервер:
-    app.run() 
+    app.run()
