@@ -40,7 +40,7 @@ QUESTION = [
     },
 
     {
-        "text": "Файловая система Какое расширение обычно имеют текстовые документы?", 
+        "text": "4. Файловая система Какое расширение обычно имеют текстовые документы?", 
         "image": "rashirenia.jpg",
         "options": [
             ("1) .mp3", "1"),
@@ -52,7 +52,7 @@ QUESTION = [
     },
 
     {
-        "text": "Логические выражения Для какого из приведённых имён истинно высказывание: Первая буква гласная И Последняя буква согласная?", 
+        "text": "5. Логические выражения Для какого из приведённых имён истинно высказывание: Первая буква гласная И Последняя буква согласная?", 
         "image": "1657614877_1.jpg",
         "options": [
             ("1) Анна", "1"),
@@ -69,6 +69,24 @@ def start():
     session["total"] = len(QUESTION)
     session["wrong"] = []
     return render_template("quiz.html", q = QUESTION[0], step = 1, next_url = "/question/2")
+
+def question(step):
+    if request.args.get("answer"): 
+        prev_step = step-1
+        prev_q = QUESTION[prev_step-1]
+        user_answer = request.args.get("answer")
+        if user_answer == prev_q["correct"]:
+            session["correct"] = session.get("correct", 0)
+        else:
+            wrong = session.get("wrong", [])
+            wrong.append(str(prev_step))
+            session["wrong"] = wrong
+    q = QUESTION[step - 1]
+    if step < len(QUESTION):
+        next_url = f"/question/{step + 1}"
+    else:
+        next_url = "/result"
+    return render_template("quiz.html", q = q, step = step, next_url = next_url)
 
 def page1():
     session["correct"] = 0
