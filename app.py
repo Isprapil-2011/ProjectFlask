@@ -1,10 +1,10 @@
-from flask import Flask, render_template, request, session
+from flask import Flask, render_template, request, session, redirect, url_for, abort
 
 app = Flask(__name__)
 app.secret_key = "mykey"
 QUESTION = [
     {
-        "text": "1. Единицы измерения информации Сколько бит содержится в 2 байтах?", 
+        "text": "Единицы измерения информации Сколько бит содержится в 2 байтах?", 
         "image": "unnamed.png",
         "options": [
             ("1) 8 бит", "1"),
@@ -16,7 +16,7 @@ QUESTION = [
     },
 
     {
-        "text": "2. Устройство компьютера Какое из перечисленных устройств предназначено для вывода информации на бумагу?", 
+        "text": "Устройство компьютера Какое из перечисленных устройств предназначено для вывода информации на бумагу?", 
         "image": "images.png",
         "options": [
             ("1) Сканер", "1"),
@@ -28,7 +28,7 @@ QUESTION = [
     },
 
     {
-        "text": "3. Информационные процессы Как называется процесс перевода информации из одной формы представления в другую (например, с помощью азбуки Морзе)?", 
+        "text": "Информационные процессы Как называется процесс перевода информации из одной формы представления в другую (например, с помощью азбуки Морзе)?", 
         "image": "529317.png",
         "options": [
             ("1) Хранение", "1"),
@@ -40,7 +40,7 @@ QUESTION = [
     },
 
     {
-        "text": "4. Файловая система Какое расширение обычно имеют текстовые документы?", 
+        "text": "Файловая система Какое расширение обычно имеют текстовые документы?", 
         "image": "rashirenia.jpg",
         "options": [
             ("1) .mp3", "1"),
@@ -52,7 +52,7 @@ QUESTION = [
     },
 
     {
-        "text": "5. Логические выражения Для какого из приведённых имён истинно высказывание: Первая буква гласная И Последняя буква согласная?", 
+        "text": "Логические выражения Для какого из приведённых имён истинно высказывание: Первая буква гласная И Последняя буква согласная?", 
         "image": "1657614877_1.jpg",
         "options": [
             ("1) Анна", "1"),
@@ -64,29 +64,26 @@ QUESTION = [
     }
 ]
 
+@app.route("/")
 def start():
-    session["correct"] = 0
-    session["total"] = len(QUESTION)
-    session["wrong"] = []
-    return render_template("quiz.html", q = QUESTION[0], step = 1, next_url = "/question/2")
+    session["answers"] = {}
+    return redirect(url_for("question", step = 1))
 
+@app.route("/question/<int:step>", methods = ["GET", "POST"])
 def question(step):
-    if request.args.get("answer"): 
-        prev_step = step-1
-        prev_q = QUESTION[prev_step-1]
-        user_answer = request.args.get("answer")
-        if user_answer == prev_q["correct"]:
-            session["correct"] = session.get("correct", 0)
-        else:
-            wrong = session.get("wrong", [])
-            wrong.append(str(prev_step))
-            session["wrong"] = wrong
+    if step < 1 or step > len(QUESTION):
+        abort(404)
     q = QUESTION[step - 1]
+    answers = session.get("answers", {})
+    if request.method == "POST":
+        user_answer = request.form.get("answer")
+        answers[str(step)] = user_answer
+        session["answers"] = answers
     if step < len(QUESTION):
-        next_url = f"/question/{step + 1}"
+        step = step + 1 
+        return redirect(url_for("question", step = step))
     else:
-        next_url = "/result"
-    return render_template("quiz.html", q = q, step = step, next_url = next_url)
+        return redirect(url_for("result"))
 
 def page1():
     session["correct"] = 0
@@ -148,12 +145,7 @@ def result():
     print(f"Ответ на пятый вопрос: {user_answer}")
     return render_template("result.html", correct=correct, incorrect=incorrect, total=total, wronglist=wronglist)
 
-app.add_url_rule('/', 'index', page1)
-app.add_url_rule('/page2', 'page2', page2)
-app.add_url_rule('/page3', 'page3', page3)
-app.add_url_rule('/page4', 'page4', page4)
-app.add_url_rule('/page5', 'page5', page5)
-app.add_url_rule('/result', 'result', result)
+
 
 if __name__ == "__main__":
     # Запускаем веб-сервер:
